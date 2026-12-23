@@ -68,9 +68,7 @@ globalThis.OnError = (type: ErrorType, err: Error, errorData: ErrorData) => {
   globalThis.FormatError(type, err, errorData);
 };
 
-globalThis.OnHandleNetEvent = (source: number, eventName: string, ...args: any[]) => {
-
-}
+globalThis.OnHandleNetEvent = (source: number, eventName: string, ...args: any[]) => {};
 
 /**
  * A static class containing useful
@@ -86,11 +84,11 @@ export class GlobalData {
   static NetworkTick: number | null = null;
   static NetworkedTicks: any[] = [];
   /*
-  * Called when a net event gets called
-  */
+   * Called when a net event gets called
+   */
   static OnHandleNetEvent = (source: number, eventName: string, ...args: any[]) => {
     globalThis.OnHandleNetEvent(source, eventName, ...args);
-  }
+  };
   /*
    * Called when one of the decors errors
    */
