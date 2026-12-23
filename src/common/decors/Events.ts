@@ -59,6 +59,7 @@ export function OnNetEvent(eventName: string, remoteOnly = true) {
       const _t = this as { __permissionMap?: Map<string | symbol, Set<string>> };
       onNet(eventName, async (...args: any[]) => {
         const src = source;
+        GlobalData.OnHandleNetEvent(src, eventName, ...args);
 
         // if the method has a permission map then try and see if our current context as a permisssion assigned to it
         if (_t.__permissionMap) {

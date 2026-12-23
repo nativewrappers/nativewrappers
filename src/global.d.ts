@@ -9,6 +9,9 @@ declare global {
   
   var FormatError: (errorType: ErrorType, err: Error, errorData: ErrorData) => any;
 
+  var OnHandleNetEvent: (source: number, eventName: string, ...args: any[]) => any;
+
+
 }
 
 export {};
